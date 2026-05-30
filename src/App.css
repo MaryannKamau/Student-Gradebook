@@ -1,0 +1,190 @@
+
+:root {
+  --primary-purple: #6B46C1;
+  --primary-pink: #D53F8C;
+  --dark-purple: #44337A;
+  --light-pink: #FFF5F7;
+  --bg-gradient: linear-gradient(135deg, #6B46C1 0%, #D53F8C 100%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #FAFAFA;
+  color: #2D3748;
+}
+
+/* Home Landing Page Styling */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+  padding: 2rem;
+}
+
+.home-title {
+  font-size: 3rem;
+  color: var(--primary-purple); /* Uses your deep purple theme color */
+  background: none; /* Wipes out the solid block background */
+  margin-bottom: 1rem;
+}
+
+
+
+.btn-primary {
+  background: var(--bg-gradient);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background-color: #E53E3E;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-danger:hover {
+  background-color: #C53030;
+}
+
+/* Auth Cards (Login/Register) */
+.auth-card {
+  max-width: 400px;
+  margin: 6rem auto;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(107, 70, 193, 0.15);
+  border-top: 5px solid var(--primary-purple);
+}
+
+.auth-card h2 {
+  color: var(--dark-purple);
+  margin-bottom: 1.5rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.15);
+}
+
+/* Dashboard Grid & Structure */
+.dashboard-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #EDF2F7;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h2 {
+  color: var(--dark-purple);
+}
+
+.grid-layouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 2rem;
+}
+
+fieldset {
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background: white;
+}
+
+legend {
+  color: var(--primary-pink);
+  font-weight: bold;
+  padding: 0 0.5rem;
+}
+
+/* Search Bar Wrapper Controls */
+.search-wrapper {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+
+/* Data Tables */
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.ledger-table th {
+  background-color: var(--dark-purple);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+}
+
+.ledger-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #EDF2F7;
+}
+
+/* Dynamic Grade Tags */
+.badge-pass {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  margin: 2px;
+  background-color: #EBF8FF;
+  color: #2B6CB0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.badge-fail {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  margin: 2px;
+  background-color: #FFF5F5;
+  color: #C53030;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}

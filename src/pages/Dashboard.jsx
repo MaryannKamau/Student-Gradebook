@@ -5,7 +5,8 @@ export default function Dashboard() {
   const { token, logout } = useContext(AuthContext);
   const [students, setStudents] = useState([]);
   const [searchId, setSearchId] = useState('');
-  
+  const [externalQuote, setExternalQuote] = useState('Loading daily educational quote from external API...');
+
   const [newUid, setNewUid] = useState('');
   const [newName, setNewName] = useState('');
   const [newMajor, setNewMajor] = useState('');
@@ -28,7 +29,22 @@ export default function Dashboard() {
     }
   };
 
-  useEffect(() => { fetchStudents(); }, []);
+  const fetchQuote = async () => {
+    try {
+      const res = await fetch('http://localhost:5000/api/external-quote');
+      const data = await res.json();
+      if (res.ok) {
+        setExternalQuote(`${data.quote} — (${data.source})`);
+      }
+    } catch (err) {
+      setExternalQuote('Failed to poll live data from external API sources.');
+    }
+  };
+
+  useEffect(() => { 
+    fetchStudents(); 
+    fetchQuote(); 
+  }, []);
 
   const handleAddStudent = async (e) => {
     e.preventDefault();
@@ -86,7 +102,10 @@ export default function Dashboard() {
   return (
     <div className="dashboard-container">
       <div className="dashboard-header">
-        <h2> Instructor Gradebook Workspace</h2>
+        <div style={{ backgroundColor: '#FFF5F7', padding: '1rem', borderRadius: '8px', borderLeft: '4px solid #D53F8C', margin: '1rem 0 2rem 0', fontStyle: 'italic', color: '#44337A', width: '100%' }}>
+          <strong>Daily Instructor Advice:</strong> {externalQuote}
+        </div>
+        <h2>Instructor Gradebook Workspace</h2>
         <button onClick={logout} className="btn-danger">Sign Out</button>
       </div>
 
@@ -119,7 +138,7 @@ export default function Dashboard() {
       </div>
 
       <div className="search-wrapper">
-        <input type="text" placeholder=" Search transcripts by typing exact Student ID..." value={searchId} onChange={e => setSearchId(e.target.value)} className="form-control" style={{ margin: 0 }} />
+        <input type="text" placeholder="Search transcripts by typing exact Student ID..." value={searchId} onChange={e => setSearchId(e.target.value)} className="form-control" style={{ margin: 0 }} />
         <button onClick={handleClearFailing} className="btn-danger" style={{ whiteSpace: 'nowrap' }}>Drop Failing Students</button>
       </div>
 
@@ -160,4 +179,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
 
